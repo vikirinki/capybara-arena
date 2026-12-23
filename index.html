@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🐹 Команды Капибар-Арены</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 100%);color:#fff;height:100vh;padding:18px 22px;overflow:hidden;display:flex;flex-direction:column}
+.wrap{max-width:1600px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;min-height:0}
+h1{font-size:32px;text-align:center;margin-bottom:4px;background:linear-gradient(90deg,#ffd93d,#6bcb77);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#aeb8d4;margin-bottom:14px;font-size:13px}
+.sub b{color:#ffd93d}
+.main{display:grid;grid-template-columns:1fr 340px;gap:16px;flex:1;min-height:0}
+@media (max-width:1100px){.main{grid-template-columns:1fr;overflow-y:auto}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
+.cat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.cat h2{font-size:16px;color:#ffd93d;margin-bottom:10px;display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,217,61,.15)}
+.cmd{display:flex;align-items:center;padding:8px 12px;margin-bottom:6px;background:rgba(0,0,0,.25);border-radius:8px;border-left:3px solid #4d96ff;gap:12px;font-size:13px;cursor:pointer;transition:all .15s;user-select:none}
+.cmd:last-child{margin-bottom:0}
+.cmd:hover{background:rgba(77,150,255,.18);transform:translateX(3px);border-left-color:#ffd93d}
+.cmd:active{transform:translateX(3px) scale(.98)}
+.cmd code{font-family:'Consolas',monospace;background:#262e55;color:#ffd93d;padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.cmd .desc{color:#d5dcef;font-size:13px;line-height:1.35;flex:1;min-width:0}
+.cmd .desc b{color:#6bcb77}
+.cmd .copy-hint{color:#6b7890;font-size:10px;opacity:0;transition:opacity .2s;margin-left:auto;white-space:nowrap;flex-shrink:0}
+.cmd:hover .copy-hint{opacity:1;color:#ffd93d}
+.warn{border-left-color:#ff6b6b}
+.warn code{background:#3a1a1a;color:#ff9a9a}
+.warn h2{color:#ff9a9a}
+.sidebar{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tip{background:linear-gradient(135deg,rgba(107,203,119,.15),rgba(77,150,255,.15));border:1px solid rgba(107,203,119,.4);border-radius:12px;padding:14px 16px}
+.tip h3{color:#6bcb77;margin-bottom:10px;font-size:15px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(107,203,119,.25)}
+.tip ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.tip li{color:#d5dcef;font-size:12.5px;line-height:1.45;padding:8px 10px;background:rgba(0,0,0,.2);border-radius:8px;border-left:3px solid #6bcb77;display:flex;gap:8px;align-items:flex-start}
+.tip li .ic{font-size:16px;flex-shrink:0;line-height:1}
+.tip li b{color:#ffd93d}
+.tip li i{color:#aeb8d4;font-size:11.5px;font-style:normal;display:block;margin-top:2px}
+.warnbox{background:linear-gradient(135deg,rgba(255,107,107,.15),rgba(255,154,60,.15));border:1px solid rgba(255,107,107,.4);border-radius:12px;padding:14px 16px}
+.warnbox h3{color:#ff9a9a;margin-bottom:10px;font-size:15px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,107,107,.25)}
+.warnbox ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.warnbox li{color:#d5dcef;font-size:12.5px;line-height:1.45;padding:8px 10px;background:rgba(0,0,0,.2);border-radius:8px;border-left:3px solid #ff6b6b;display:flex;gap:8px;align-items:flex-start}
+.warnbox li .ic{font-size:16px;flex-shrink:0;line-height:1}
+.warnbox li b{color:#ffd93d}
+.foot{text-align:center;color:#6b7890;font-size:14px;margin-top:10px;padding-top:8px;flex-shrink:0}
+.foot a{color:#8000FF;text-decoration:none;font-weight:700}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-80px);background:linear-gradient(135deg,#6bcb77,#4d96ff);color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:9999;opacity:0;transition:all .35s cubic-bezier(.2,1.2,.4,1);pointer-events:none;white-space:nowrap;border:1px solid rgba(255,255,255,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast code{background:rgba(0,0,0,.3);padding:2px 8px;border-radius:5px;color:#ffd93d;margin-left:6px;font-family:'Consolas',monospace}
+</style>
+</head>
+<body>
+
+
+<div class="main">
+<div class="grid">
+<div class="cat">
+<h2>🎮 Начало игры</h2>
+<div class="cmd" data-cmd="!играть"><code>!играть</code><div class="desc">Создать свою капибару</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!класс "><code>!класс &lt;класс&gt;</code><div class="desc">Выбрать класс: <b>воин / певец / вонючка / обояшка</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!пол "><code>!пол м / ж</code><div class="desc">Сменить пол капибары</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!лицо"><code>!лицо</code><div class="desc">Загрузить Twitch-аватар на лицо</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!внешность"><code>!внешность</code><div class="desc">Сменить образ (нужно <b>Зеркало</b>)</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!профиль"><code>!профиль</code><div class="desc">Показать свою статистику и инвентарь</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat">
+<h2>⚔️ Бой с боссом</h2>
+<div class="cmd" data-cmd="!удар"><code>!удар</code><div class="desc">Атаковать босса (−15⚡). Бонус у <b>Воина</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!пук"><code>!пук</code><div class="desc">Газовая атака (−15⚡). Бонус у <b>Мага-вонючки</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!крик"><code>!крик</code><div class="desc">Звуковая атака (−20⚡). Бонус у <b>Певца</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!какашка"><code>!какашка</code><div class="desc">Бросить какашку (нужна в инвентаре)</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!сбежать"><code>!сбежать</code><div class="desc">Покинуть бой (немного XP, без добычи)</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat">
+<h2>🐾 Мобы и активность</h2>
+<div class="cmd" data-cmd="!напасть"><code>!напасть</code><div class="desc">Атаковать моба на карте</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!кач"><code>!кач</code><div class="desc">Тренировать навык своего класса</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!спать"><code>!спать</code><div class="desc">Лечь спать — восстанавливает HP и энергию</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat">
+<h2>🛒 Магазин и инвентарь</h2>
+<div class="cmd" data-cmd="!магазин"><code>!магазин</code><div class="desc">Открыть ассортимент на 30 секунд</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!купить "><code>!купить &lt;вещь&gt;</code><div class="desc">Пример: <b>!купить мандаринка 3</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!продать "><code>!продать &lt;вещь&gt;</code><div class="desc">Продать предмет из инвентаря</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!надеть "><code>!надеть &lt;вещь&gt;</code><div class="desc">Экипировать предмет</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!снять "><code>!снять &lt;вещь&gt;</code><div class="desc">Снять экипированный предмет</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!инфо "><code>!инфо &lt;вещь&gt;</code><div class="desc">Подробное описание предмета</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat">
+<h2>🍊 Расходники</h2>
+<div class="cmd" data-cmd="!кушать"><code>!кушать</code><div class="desc">Съесть мандаринку (+30❤️)</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!пить"><code>!пить</code><div class="desc">Выпить пепси (+30⚡)</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat warn">
+<h2>💬 Социальные команды</h2>
+<div class="cmd" data-cmd="!подарок "><code>!подарок &lt;ник&gt; &lt;вещь&gt;</code><div class="desc">Передать предмет другому игроку</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!учить "><code>!учить &lt;ник&gt;</code><div class="desc">Тренироваться вместе — оба получают XP</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!общаться "><code>!общаться &lt;ник&gt;</code><div class="desc">Подойти и поболтать с игроком</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd warn" data-cmd="!кусать "><code>!кусать &lt;ник&gt;</code><div class="desc">Укусить (−2⚡, −1❤️). <b>3 разных → ЗЛОЙ!</b></div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!извиниться"><code>!извиниться</code><div class="desc">Перестать быть злым (стоит 20💵)</div><span class="copy-hint">📋 клик</span></div>
+</div>
+
+<div class="cat">
+<h2>🌍 Мир и события</h2>
+<div class="cmd" data-cmd="!уборка"><code>!уборка</code><div class="desc">Убрать какашку (+монеты, +XP, +какашка в карман)</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!какать"><code>!какать</code><div class="desc">Оставить какашку на поле (−3⚡)</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!босс"><code>!босс</code><div class="desc">Голосование за призыв босса</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!помощь"><code>!помощь</code><div class="desc">Краткая справка по командам</div><span class="copy-hint">📋 клик</span></div>
+<div class="cmd" data-cmd="!выйти"><code>!выйти</code><div class="desc">Покинуть игровое поле</div><span class="copy-hint">📋 клик</span></div>
+</div>
+</div>
+
+<aside class="sidebar">
+<div class="tip">
+<h3>💡 Полезные советы</h3>
+<ul>
+<li><span class="ic">🌐</span><div>Команды работают и на английском:<b>!play, !help, !buy, !attack</b></div></li>
+<li><span class="ic">😡</span><div>Злая капибара платит за покупки в <b>1.5 раза больше!</b><i>Извинись через !извиниться</i></div></li>
+<li><span class="ic">✨</span><div>С боссов падает <b>УНИКАЛЬНОЕ</b> оружие — капибара светится особой аурой</div></li>
+<li><span class="ic">🌸</span><div>Класс <b>Обаяшка</b> уклоняется от атак и получает больше монет</div></li>
+</ul>
+</div>
+
+<div class="warnbox">
+<h3>⚠️ Важно знать</h3>
+<ul>
+<li><span class="ic">🦷</span><div>Чтобы стать ЗЛЫМ, нужно укусить <b>3 разных</b> игроков в течение 10 минут</div></li>
+<li><span class="ic">⏱</span><div>Кулдаун между укусами — <b>100 секунд</b>. Планируй заранее!</div></li>
+<li><span class="ic">🪞</span><div>Команда <b>!внешность</b> работает только после покупки Зеркала</div></li>
+<li><span class="ic">⚔️</span><div>Во время боя с боссом нельзя спать, качаться и убираться</div></li>
+</ul>
+</div>
+</aside>
+</div>
+
+<div class="foot">
+Сделано с 💜 для стрима <a href="https://twitch.tv/vikirinki" target="_blank">vikirinki</a>
+</div>
+</div>
+
+<div class="toast" id="toast">📋 Скопировано:<code id="toastCmd"></code></div>
+
+<script>
+const toast = document.getElementById('toast');
+const toastCmd = document.getElementById('toastCmd');
+let toastTimer = null;
+
+function showToast(cmd){
+  toastCmd.textContent = cmd;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+async function copyText(text){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); return true; }
+    catch(err){ return false; }
+    finally { document.body.removeChild(ta); }
+  }
+}
+
+document.querySelectorAll('.cmd').forEach(el => {
+  el.addEventListener('click', async () => {
+    const cmd = el.dataset.cmd;
+    if(!cmd) return;
+    const ok = await copyText(cmd);
+    if(ok) showToast(cmd);
+  });
+});
+</script>
+</body>
+</html>
